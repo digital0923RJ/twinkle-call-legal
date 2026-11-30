@@ -2,26 +2,433 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support · Twinkle Call</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twinkle Call · A live video call with Santa</title>
+<meta name="description" content="Your child talks with an AI Santa who knows their name and answers in real time. Santa can't see your child. Works in your browser. Calls from $3.99, no subscription.">
+<link rel="canonical" href="https://twinklecall.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://twinklecall.com/">
+<meta property="og:title" content="Twinkle Call · A live video call with Santa">
+<meta property="og:description" content="An AI Santa who knows your child's name and answers in real time. Santa can't see your child.">
+<meta property="og:image" content="https://twinklecall.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1630">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" as="image" href="/assets/santa-call.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
+<!-- 분석·광고 픽셀 없음: 아이가 통화하는 /app과 같은 도메인이라 넣지 않는다 (reports/랜딩 페이지 레퍼런스 조사.md) -->
 <style>
-body{margin:0;background:#FBF4E6;color:#1F1A17;font:16px/1.6 -apple-system,"Segoe UI","Apple SD Gothic Neo","Hiragino Sans",sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
-.brand{color:#B3283A;font-weight:700}
-h1{font-size:28px;margin:8px 0 4px}
-h2{font-size:19px;margin:28px 0 6px}
-.notice{background:#fff;border:1px solid #E8DCC6;border-radius:10px;padding:10px 14px;color:#6B6258}
-nav{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;margin:12px 0 0}
-a{color:#0E1630}
+:root{
+  --night:#0E1630; --indigo:#1C2452; --indigo-2:#252E63; --gold:#F2C46D; --gold-soft:#F7DDA3;
+  --snow:#F7F5F0; --frost:#9FB7D9; --red:#B3283A; --red-hover:#C7334A; --ink:#151A33; --muted:#5B6280;
+  --line:rgba(159,183,217,.22);
+  --display:"Fraunces", Georgia, serif; --body:"Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:22px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--snow);font:17px/1.6 var(--body);font-optical-sizing:auto}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.display{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:600;letter-spacing:-.01em;line-height:1.08}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 상단 띠 */
+.ribbon{background:var(--indigo);border-bottom:1px solid var(--line);font-size:14px;text-align:center;padding:8px 16px;color:var(--gold-soft)}
+.ribbon b{color:var(--gold)}
+
+/* 머리 */
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px}
+.brand svg{width:22px;height:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease, background .15s ease}
+.btn-red{background:var(--red);color:#fff;padding:16px 28px;font-size:18px;box-shadow:0 10px 30px -10px rgba(179,40,58,.8)}
+.btn-red:hover{background:var(--red-hover);transform:translateY(-1px)}
+.btn-ghost{color:var(--snow);padding:10px 18px;font-size:15px;border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* 히어로 */
+.hero{position:relative;padding:28px 0 72px;overflow:hidden}
+.sky{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:var(--gold-soft);opacity:.5;animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--t,0s)}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(242,196,109,.12);color:var(--gold);border:1px solid rgba(242,196,109,.35);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:18px 0 18px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.lede{font-size:clamp(18px,2.1vw,20px);color:#D9DEEE;max-width:34em;margin:0 0 28px}
+.lede strong{color:var(--snow)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.cta-note{font-size:14px;color:var(--frost)}
+.price-note{margin-top:18px;font-size:15px;color:var(--frost)}
+.price-note b{color:var(--snow)}
+
+/* 폰 목업 */
+.phone-wrap{position:relative;display:flex;justify-content:center}
+.glow{position:absolute;inset:8% 10%;background:radial-gradient(closest-side,rgba(242,196,109,.45),rgba(242,196,109,0) 70%);filter:blur(30px);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.65;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+.phone{position:relative;width:min(320px,78vw);aspect-ratio:9/19;border-radius:46px;background:#05081a;padding:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset}
+.screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#222}
+.screen picture,.screen img{width:100%;height:100%;object-fit:cover}
+.call-top{position:absolute;top:16px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start}
+.pill{background:rgba(14,22,48,.72);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.pill i{width:7px;height:7px;border-radius:50%;background:#46D38A;display:inline-block}
+.pip{width:78px;height:104px;border-radius:16px;background:#1b2140;border:1.5px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#C9D3EE;font-size:10px;font-weight:700;text-align:center;line-height:1.2;padding:6px}
+.pip svg{width:26px;height:26px}
+.call-bottom{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:22px}
+.round{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(14,22,48,.72);backdrop-filter:blur(6px)}
+.round.end{background:#E0464F}
+.round svg{width:24px;height:24px}
+.callout{position:absolute;right:-6px;bottom:22%;max-width:190px;background:var(--snow);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35;box-shadow:0 14px 40px -12px rgba(0,0,0,.6)}
+.callout::before{content:"";position:absolute;left:-7px;top:22px;width:14px;height:14px;background:var(--snow);transform:rotate(45deg)}
+.callout span{display:block;font-weight:600;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* 공통 섹션 */
+section{padding:88px 0}
+.light{background:var(--snow);color:var(--ink)}
+.eyebrow{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.light .eyebrow{color:var(--red)}
+h2{font-size:clamp(32px,4.4vw,48px);margin:10px 0 16px}
+.sub{max-width:40em;color:var(--muted);margin:0 0 40px;font-size:18px}
+.dark .sub{color:#C8D0E6}
+
+/* 3단계 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border:1px solid #E7E3D9;border-radius:var(--r);padding:26px}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--night);color:var(--gold);font-weight:800;margin-bottom:16px}
+.step h3{font-size:20px;margin:0 0 6px}
+.step p{margin:0;color:var(--muted)}
+
+/* 신뢰 벤토 */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{background:var(--indigo);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h3{font-size:20px;margin:12px 0 6px}
+.card p{margin:0;color:#C8D0E6;font-size:16px}
+.card .ico{width:40px;height:40px;border-radius:12px;background:rgba(242,196,109,.14);display:flex;align-items:center;justify-content:center}
+.card .ico svg{width:22px;height:22px}
+.c-wide{grid-column:span 3}.c-third{grid-column:span 2}
+.card.hero-card{background:linear-gradient(135deg,var(--indigo-2),var(--indigo));border-color:rgba(242,196,109,.35)}
+.card.hero-card h3{font-family:var(--display);font-variation-settings:"SOFT" 100;font-size:28px;font-weight:600}
+.more{display:inline-block;margin-top:24px;color:var(--gold);font-weight:700}
+
+/* 대화 예시 */
+.talk-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.bubbles{display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:88%;padding:14px 18px;border-radius:20px;font-size:17px;line-height:1.45}
+.bubble.santa{background:var(--night);color:var(--snow);border-bottom-left-radius:6px}
+.bubble.kid{align-self:flex-end;background:#fff;border:1px solid #E7E3D9;border-bottom-right-radius:6px}
+.bubble small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:0 0 22px;height:22px;margin-top:3px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1630' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* 가격 */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px}
+.price{position:relative;background:#fff;border:1px solid #E7E3D9;border-radius:var(--r);padding:28px;text-align:center}
+.price.best{border:2px solid var(--night);box-shadow:0 20px 50px -24px rgba(14,22,48,.45)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--night);color:var(--gold);font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.price .mins{font-family:var(--display);font-variation-settings:"SOFT" 100;font-size:44px;font-weight:600;line-height:1}
+.price .unit{color:var(--muted);font-weight:700}
+.price .amt{font-size:24px;font-weight:800;color:var(--red);margin-top:14px}
+.fine{color:var(--muted);font-size:15px;margin-top:22px;max-width:44em}
+
+/* 크리스마스이브 */
+.eve{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eve-box{background:var(--indigo);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.eve-box ol{margin:0;padding-left:22px;display:grid;gap:10px;color:#D9DEEE}
+
+/* FAQ */
+.faq{max-width:800px}
+details{border-bottom:1px solid #E2DDD1;padding:18px 0}
+summary{cursor:pointer;list-style:none;font-weight:800;font-size:19px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--red);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--muted)}
+
+/* 마지막 CTA */
+.final{text-align:center;padding:100px 0 110px;position:relative;overflow:hidden}
+.final h2{max-width:14em;margin:0 auto 18px}
+.final p{color:#C8D0E6;margin:0 auto 30px;max-width:32em}
+
+footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;color:var(--frost)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--gold)}
+
+/* 모바일 고정 CTA */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(14,22,48,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s ease}
+.sticky.show{transform:none}
+.sticky .btn-red{padding:12px 20px;font-size:16px}
+.sticky small{color:var(--frost);font-size:13px;line-height:1.3}
+
+@media (max-width:900px){
+  .hero-grid,.talk-grid,.eve{grid-template-columns:1fr}
+  .hero{padding-bottom:56px}
+  .phone-wrap{margin-top:8px}
+  .callout{right:0;max-width:160px;font-size:13px}
+  .steps,.prices{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .c-wide,.c-third{grid-column:auto}
+  section{padding:68px 0}
+  .sticky{display:flex}
+  header .btn-ghost{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
-<body><main>
-<div class="brand">✨ Twinkle Call</div>
-<h1>Twinkle Call</h1>
-<p>A video call with Santa, an AI character, for families. Run by Jaeyeon Jo.</p>
-<p>Support and privacy questions: <strong>support@twinklecall.com</strong></p>
-<p>You can delete your account and all data in the app: Settings › Delete account.</p>
-<p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a> · <a href="delete-account.html">Delete your account</a></p>
-<nav></nav>
-</main></body>
+<body>
+
+<div class="ribbon" id="ribbon"><span id="countdown">Christmas Eve is coming</span> · Calls from <b>$3.99</b> · No subscription</div>
+
+<div class="hero">
+  <div class="sky" aria-hidden="true" id="sky"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/" aria-label="Twinkle Call home">
+        <svg viewBox="0 0 24 24" fill="#F2C46D" aria-hidden="true"><path d="M12 1.5l2.2 7.1 7.3.4-5.8 4.4 2.1 7.1L12 16.3l-5.8 4.2 2.1-7.1L2.5 9l7.3-.4z"/></svg>
+        Twinkle Call
+      </a>
+      <a class="btn btn-ghost" href="/app/">Open Twinkle Call</a>
+    </header>
+
+    <div class="hero-grid">
+      <div>
+        <span class="chip">✦ AI Santa · live video call</span>
+        <h1 class="display">A live call with Santa, right from your <em>living room.</em></h1>
+        <p class="lede">Your child talks with an AI Santa who knows their name, listens, laughs and answers in real time. <strong>Santa can't see your child</strong> — their camera never leaves your device.</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="/app/" id="hero-cta">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg>
+            Call Santa now
+          </a>
+          <span class="cta-note">Works in your web browser.<br>iPhone and Android apps coming soon.</span>
+        </div>
+        <p class="price-note">From <b>$3.99 for 5 minutes</b>. Pay once, no subscription. A parent sets everything up.</p>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="glow" aria-hidden="true"></div>
+        <figure class="phone" style="margin:0" aria-label="A Twinkle Call video call screen: Santa is on the call and the child's camera is off">
+          <div class="screen">
+            <picture>
+              <source srcset="/assets/santa-call.webp" type="image/webp">
+              <img src="/assets/santa-call.jpg" width="540" height="960" alt="Santa smiling by a Christmas tree and fireplace" fetchpriority="high">
+            </picture>
+            <div class="call-top">
+              <span class="pill"><i></i> Santa · 4:52</span>
+              <div class="pip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M15 15v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1m4 0h3a2 2 0 0 1 2 2v3.3l1 1L21 9v8"/></svg>
+                Santa can't see you
+              </div>
+            </div>
+            <div class="call-bottom" aria-hidden="true">
+              <span class="round"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+              <span class="round end"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c5-4 13-4 18 0l-2 3-4-1v-3c-2-.6-4-.6-6 0v3l-4 1z"/></svg></span>
+            </div>
+          </div>
+          <figcaption class="callout">"Ho ho ho! Is that Maya? The elves told me about your drawing!"<span>Santa uses what you share before the call.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="light" id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2 class="display">Three steps to the North Pole.</h2>
+    <p class="sub">Set it up in a couple of minutes. Same steps in the browser and in the app.</p>
+    <div class="steps">
+      <div class="step"><h3>Tell Santa a few secrets</h3><p>You add your child's first name, age, a wish or two, a kind thing they did this year and their pet's name.</p></div>
+      <div class="step"><h3>Your child presses call</h3><p>Santa rings. Your child taps answer and starts talking — no typing, no reading needed.</p></div>
+      <div class="step"><h3>Santa answers, live</h3><p>He listens, asks questions back and remembers the little things you told him. You stay nearby and enjoy the moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="safety">
+  <div class="wrap">
+    <div class="eyebrow">For parents</div>
+    <h2 class="display">Built for wonder. Set up by you.</h2>
+    <p class="sub">We made Twinkle Call the way we'd want it for our own kids. Here is exactly how it works.</p>
+    <div class="bento">
+      <div class="card hero-card c-wide">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C46D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6H13a2 2 0 0 1 2 2v2.5l1 1L21 8v8M15 15v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2"/></svg></div>
+        <h3>Santa can't see your child.</h3>
+        <p>Your child sees themselves in a small window, but that picture stays on your device. It is never sent to Santa, to us or to anyone else.</p>
+      </div>
+      <div class="card c-wide">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C46D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>We don't record or keep the call.</h3>
+        <p>Your child's voice is sent live so Santa can listen and answer. We don't record or keep the voice, the video or what was said.</p>
+      </div>
+      <div class="card c-third">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C46D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>A parent sets it up.</h3>
+        <p>You create the account and give consent before the first call. Kids don't need an account.</p>
+      </div>
+      <div class="card c-third">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="#F2C46D"><path d="M12 2l2.2 6.6L21 9l-5.4 4.2L17.6 20 12 16.2 6.4 20l2-6.8L3 9l6.8-.4z"/></svg></div>
+        <h3>Santa is an AI, and we say so.</h3>
+        <p>He's an AI character, not a real person. We tell parents plainly, here and in the app.</p>
+      </div>
+      <div class="card c-third">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C46D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+        <h3>No ads. No shopping links.</h3>
+        <p>We don't show ads, sell data or turn wishes into product links. Wishes stay in the conversation.</p>
+      </div>
+      <div class="card c-wide">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C46D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div>
+        <h3>Delete everything, any time.</h3>
+        <p>Edit or delete a child profile, or delete your whole account and its data from Settings.</p>
+      </div>
+      <div class="card c-wide">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F2C46D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+        <h3>Stay close by.</h3>
+        <p>Santa is designed to be kind and to steer away from unsafe topics, but AI can make mistakes. Please stay nearby during the call.</p>
+      </div>
+    </div>
+    <a class="more" href="/privacy.html">Read our privacy policy →</a>
+  </div>
+</section>
+
+<section class="light" id="magic">
+  <div class="wrap talk-grid">
+    <div>
+      <div class="eyebrow">What your child gets</div>
+      <h2 class="display">Santa knows their name, their dog and their big wish.</h2>
+      <p class="sub" style="margin-bottom:24px">A few details from you turn a call into a moment they talk about for weeks.</p>
+      <ul class="list">
+        <li>Santa greets them by name and remembers what you shared.</li>
+        <li>He asks real questions and answers theirs — about the reindeer, the workshop, the snow.</li>
+        <li>He cheers the kind things they did and the thing they're working on.</li>
+        <li>Calls in English, Spanish, French, German, Korean or Japanese.</li>
+      </ul>
+    </div>
+    <div class="bubbles" aria-label="Example conversation">
+      <div class="bubble santa"><small>Santa</small>Well hello, Maya! Mrs. Claus says you've been helping your little brother tie his shoes.</div>
+      <div class="bubble kid"><small>Maya, 6</small>Yeah! And I learned to ride my bike!</div>
+      <div class="bubble santa"><small>Santa</small>No training wheels? That's wonderful! Shall I tell Pepper the puppy you said hi?</div>
+      <div class="bubble kid"><small>Maya, 6</small>Tell her she's a good girl!</div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2 class="display">Pick your minutes. Pay once.</h2>
+    <p class="sub">No subscription. One account covers all your kids.</p>
+    <div class="prices">
+      <div class="price"><div class="mins">5</div><div class="unit">minutes</div><div class="amt">$3.99</div></div>
+      <div class="price best"><span class="badge">Most families</span><div class="mins">12</div><div class="unit">minutes</div><div class="amt">$6.99</div></div>
+      <div class="price"><div class="mins">30</div><div class="unit">minutes</div><div class="amt">$15.99</div></div>
+    </div>
+    <p class="fine">Minutes are used only while Santa is on the call. If a call doesn't connect, it's free. Prices in US dollars.</p>
+  </div>
+</section>
+
+<section class="dark" id="christmas-eve">
+  <div class="wrap eve">
+    <div>
+      <div class="eyebrow">Christmas Eve</div>
+      <h2 class="display">Plan the Christmas Eve call.</h2>
+      <p class="sub" style="margin-bottom:0">It's Santa's busiest night. If he's on another call, wait a minute and try again — you're never charged for a call that doesn't connect.</p>
+    </div>
+    <div class="eve-box">
+      <ol>
+        <li>Update the profile with this week's news — a lost tooth, a school play, a new pet.</li>
+        <li>Call before bedtime, somewhere quiet with good Wi-Fi.</li>
+        <li>Help your child think of one question to ask Santa.</li>
+        <li>Sit with them and enjoy it. That's the best part.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="faq">
+  <div class="wrap faq">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="display">Questions parents ask.</h2>
+    <details><summary>Can Santa see my child?</summary><p>No. Your child can see themselves in a small preview window, but that video stays on your device and is never sent. Santa only hears your child's voice.</p></details>
+    <details><summary>Do you record what my child says?</summary><p>No. Your child's voice is sent live to the services that let Santa listen and answer, and we don't record or keep the audio, the video or a transcript. Our <a href="/privacy.html">privacy policy</a> lists every service involved.</p></details>
+    <details><summary>Is Santa a real person?</summary><p>No. Santa is an AI character. We say so clearly to parents. How you talk about it with your child is up to you.</p></details>
+    <details><summary>What if my child says something upsetting?</summary><p>Santa is designed to be gentle, avoid unsafe topics and steer back to happy things. He is not a counselor or an emergency service, and AI can make mistakes, so please stay nearby during the call.</p></details>
+    <details><summary>Do I need to download an app?</summary><p>No. Twinkle Call works in your web browser on a phone, tablet or computer. iPhone and Android apps are coming soon, and your minutes will work in both.</p></details>
+    <details><summary>How much does it cost?</summary><p>$3.99 for 5 minutes, $6.99 for 12 minutes or $15.99 for 30 minutes. You pay once — there's no subscription. Only the time Santa is actually on the call is used.</p></details>
+    <details><summary>How do I delete our data?</summary><p>In Settings › Delete account. It removes your account, child profiles and call records right away. You can also email <a href="mailto:support@twinklecall.com">support@twinklecall.com</a>. <a href="/delete-account.html">More about deleting your account</a>.</p></details>
+    <details><summary>Who makes Twinkle Call?</summary><p>Twinkle Call is made by Jaeyeon Jo. Questions go straight to the maker at <a href="mailto:support@twinklecall.com">support@twinklecall.com</a>.</p></details>
+  </div>
+</section>
+
+<section class="final dark">
+  <div class="sky" aria-hidden="true" id="sky2"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="display">Make this the Christmas they called Santa.</h2>
+    <p>Set up takes two minutes. The memory lasts a lot longer.</p>
+    <a class="btn btn-red" href="/app/">Call Santa now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Twinkle Call · <a href="mailto:support@twinklecall.com">support@twinklecall.com</a></span>
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/delete-account.html">Delete account</a>
+      <a href="/support.html">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <small>Live call with Santa<br>from $3.99 · no subscription</small>
+  <a class="btn btn-red" href="/app/" tabindex="-1">Call Santa</a>
+</div>
+
+<script>
+// 크리스마스이브까지 남은 날 (방문자 기기 날짜 기준). 지나면 띠 문구를 바꾼다
+(function(){
+  var el=document.getElementById('countdown'); if(!el) return;
+  var now=new Date(), y=now.getFullYear();
+  var eve=new Date(y,11,24), today=new Date(y,now.getMonth(),now.getDate());
+  var days=Math.round((eve-today)/864e5);
+  if(days>1) el.innerHTML='<b>'+days+' days</b> until Christmas Eve';
+  else if(days===1) el.innerHTML='<b>Tomorrow</b> is Christmas Eve';
+  else if(days===0) el.innerHTML='<b>It’s Christmas Eve!</b> Santa is taking calls';
+  else el.textContent='Santa is resting up after Christmas';
+})();
+// 반짝이는 별 (장식. 동작 줄이기 설정이면 CSS가 멈춘다)
+(function(){
+  ['sky','sky2'].forEach(function(id){
+    var sky=document.getElementById(id); if(!sky) return;
+    var n=window.innerWidth<700?14:24, html='';
+    for(var i=0;i<n;i++){
+      html+='<span class="star" style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*95).toFixed(1)+
+        '%;--s:'+(2+Math.random()*3).toFixed(1)+'px;--d:'+(3+Math.random()*4).toFixed(1)+'s;--t:'+(Math.random()*4).toFixed(1)+'s"></span>';
+    }
+    sky.innerHTML=html;
+  });
+})();
+// 모바일: 히어로 버튼이 화면에서 사라지면 아래 고정 버튼을 보여 준다
+(function(){
+  var cta=document.getElementById('hero-cta'), bar=document.getElementById('sticky');
+  if(!cta||!bar||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){
+    var show=!e[0].isIntersecting;
+    bar.classList.toggle('show',show); bar.setAttribute('aria-hidden',show?'false':'true');
+    bar.querySelector('a').tabIndex=show?0:-1;
+  }).observe(cta);
+})();
+</script>
+</body>
 </html>
