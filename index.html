@@ -11,13 +11,22 @@
 <meta property="og:title" content="Twinkle Call · A live video call with Santa">
 <meta property="og:description" content="An AI Santa who knows your child's name and answers in real time. Santa can't see your child.">
 <meta property="og:image" content="https://twinklecall.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Santa smiling on a video call">
+<meta property="og:site_name" content="Twinkle Call">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1630">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preload" as="image" href="/assets/santa-call.webp" type="image/webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/nunitosans-latin.woff2" crossorigin>
+<style>
+/* 글꼴은 사이트 안에 둔다 (2026-12-06, 외부 글꼴 CSS가 첫 화면을 약 2초 막아서). Fraunces·Nunito Sans는 SIL OFL */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:400 800;font-stretch:100%;font-display:swap;src:url(/assets/fonts/nunitosans-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <!-- 분석·광고 픽셀 없음: 아이가 통화하는 /app과 같은 도메인이라 넣지 않는다 (reports/랜딩 페이지 레퍼런스 조사.md) -->
 <style>
 :root{
@@ -183,6 +192,138 @@ footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;colo
   html{scroll-behavior:auto}
 }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://twinklecall.com/#org",
+   "name": "Twinkle Call",
+   "url": "https://twinklecall.com/",
+   "logo": "https://twinklecall.com/assets/favicon.png",
+   "email": "support@twinklecall.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Jaeyeon Jo"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://twinklecall.com/#website",
+   "name": "Twinkle Call",
+   "url": "https://twinklecall.com/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://twinklecall.com/#org"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://twinklecall.com/#app",
+   "name": "Twinkle Call",
+   "url": "https://twinklecall.com/app/",
+   "applicationCategory": "EntertainmentApplication",
+   "operatingSystem": "Web browser",
+   "description": "A live video call with an AI Santa for children. Santa knows the child's name and answers in real time, cannot see the child, and calls are not recorded.",
+   "image": "https://twinklecall.com/assets/og.jpg",
+   "publisher": {
+    "@id": "https://twinklecall.com/#org"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "5 minutes",
+     "price": "3.99",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "12 minutes",
+     "price": "6.99",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "30 minutes",
+     "price": "15.99",
+     "priceCurrency": "USD"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://twinklecall.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Santa see my child?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Your child can see themselves in a small preview window, but that video stays on your device and is never sent. Santa only hears your child's voice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you record what my child says?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Your child's voice is sent live to the services that let Santa listen and answer, and we don't record or keep the audio, the video or a transcript. Our privacy policy lists every service involved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Santa a real person?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Santa is an AI character. We say so clearly to parents. How you talk about it with your child is up to you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if my child says something upsetting?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Santa is designed to be gentle, avoid unsafe topics and steer back to happy things. He is not a counselor or an emergency service, and AI can make mistakes, so please stay nearby during the call."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to download an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Twinkle Call works in your web browser on a phone, tablet or computer. iPhone and Android apps are coming soon, and your minutes will work in both."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "$3.99 for 5 minutes, $6.99 for 12 minutes or $15.99 for 30 minutes. You pay once — there's no subscription. Only the time Santa is actually on the call is used."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I delete our data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In Settings › Delete account. It removes your account, child profiles and call records right away. You can also email support@twinklecall.com. More about deleting your account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who makes Twinkle Call?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Twinkle Call is made by Jaeyeon Jo. Questions go straight to the maker at support@twinklecall.com."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -341,6 +482,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;colo
       <div class="eyebrow">Christmas Eve</div>
       <h2 class="display">Plan the Christmas Eve call.</h2>
       <p class="sub" style="margin-bottom:0">It's Santa's busiest night. If he's on another call, wait a minute and try again — you're never charged for a call that doesn't connect.</p>
+      <a class="more" href="/christmas-eve-santa-call.html">Read the full Christmas Eve guide →</a>
     </div>
     <div class="eve-box">
       <ol>
@@ -381,6 +523,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;colo
   <div class="wrap foot">
     <span>© 2026 Twinkle Call · <a href="mailto:support@twinklecall.com">support@twinklecall.com</a></span>
     <nav aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/christmas-eve-santa-call.html">Christmas Eve guide</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
       <a href="/delete-account.html">Delete account</a>

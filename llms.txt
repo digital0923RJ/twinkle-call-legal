@@ -1,0 +1,22 @@
+# Twinkle Call
+
+> Twinkle Call is a live video call with an AI Santa for children, made by Jaeyeon Jo. A parent sets it up with the child's name, age and wishes; Santa then talks with the child in real time. It works in a web browser on a phone, tablet or computer. iPhone and Android apps are coming soon.
+
+Key facts:
+- Santa is an AI character, and parents are told so clearly.
+- Santa can't see the child: the child's camera preview stays on the device and is never sent.
+- Call audio, video and transcripts are not recorded or kept.
+- No ads and no shopping links. Families can delete their account and all data at any time.
+- Pricing (one-time, no subscription): $3.99 for 5 minutes, $6.99 for 12 minutes, $15.99 for 30 minutes. Only time Santa is actually on the call is used.
+- Calls are in English for now.
+- Contact: support@twinklecall.com
+
+## Pages
+- [Home](https://twinklecall.com/): what the call is like, how it works, safety, pricing and FAQ
+- [About](https://twinklecall.com/about.html): who makes it, how a call works, privacy and safety choices
+- [Christmas Eve guide](https://twinklecall.com/christmas-eve-santa-call.html): tips for planning a Christmas Eve call with Santa
+- [Start a call](https://twinklecall.com/app/): the web app
+- [Privacy policy](https://twinklecall.com/privacy.html): every service involved and what is kept
+- [Terms of use](https://twinklecall.com/terms.html)
+- [Delete your account](https://twinklecall.com/delete-account.html)
+- [Support](https://twinklecall.com/support.html)

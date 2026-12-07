@@ -1,0 +1,5 @@
+# twinklecall.com — 검색엔진·AI 검색 모두 허용 (2026-12-06)
+User-agent: *
+Allow: /
+
+Sitemap: https://twinklecall.com/sitemap.xml
