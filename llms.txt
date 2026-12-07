@@ -1,6 +1,6 @@
 # Twinkle Call
 
-> Twinkle Call is a live video call with an AI Santa for children, made by Jaeyeon Jo. A parent sets it up with the child's name, age and wishes; Santa then talks with the child in real time. It works in a web browser on a phone, tablet or computer. iPhone and Android apps are coming soon.
+> Twinkle Call is a live video call with an AI Santa for children, made by Jaeyeon Jo. A parent sets it up with the child's name, age and wishes; Santa then talks with the child in real time. It works in a web browser on a phone, tablet or computer. There is also an iPhone app on the App Store (https://apps.apple.com/us/app/twinkle-call/id6839240399); an Android app is coming soon.
 
 Key facts:
 - Santa is an AI character, and parents are told so clearly.
