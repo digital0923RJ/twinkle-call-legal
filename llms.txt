@@ -10,11 +10,13 @@ Key facts:
 - Pricing (one-time, no subscription): $3.99 for 5 minutes, $6.99 for 12 minutes, $15.99 for 30 minutes. Only time Santa is actually on the call is used.
 - Calls are in English for now.
 - Contact: support@twinklecall.com
+- Social: TikTok https://www.tiktok.com/@twinklecall_santa · Instagram https://www.instagram.com/twinklecall_santa/
 
 ## Pages
 - [Home](https://twinklecall.com/): what the call is like, how it works, safety, pricing and FAQ
 - [About](https://twinklecall.com/about.html): who makes it, how a call works, privacy and safety choices
 - [Christmas Eve guide](https://twinklecall.com/christmas-eve-santa-call.html): tips for planning a Christmas Eve call with Santa
+- [Videos](https://twinklecall.com/videos.html): short dramatized ads (AI actors) with scene descriptions
 - [Start a call](https://twinklecall.com/app/): the web app
 - [Privacy policy](https://twinklecall.com/privacy.html): every service involved and what is kept
 - [Terms of use](https://twinklecall.com/terms.html)

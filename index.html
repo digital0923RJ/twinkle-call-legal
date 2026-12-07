@@ -191,6 +191,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;colo
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:20px;justify-content:center}
+.vid video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#0E1630;display:block}
+.vid figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+.vid figcaption b{color:var(--ink)}
+.vid-note{font-size:14px;color:var(--muted);text-align:center;margin:20px 0 0}
+@media (max-width:560px){.vids{grid-template-columns:1fr 1fr;gap:12px}}
 </style>
 <script type="application/ld+json">
 {
@@ -203,6 +209,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;colo
    "url": "https://twinklecall.com/",
    "logo": "https://twinklecall.com/assets/favicon.png",
    "email": "support@twinklecall.com",
+   "sameAs": [
+    "https://www.tiktok.com/@twinklecall_santa",
+    "https://www.instagram.com/twinklecall_santa/"
+   ],
    "founder": {
     "@type": "Person",
     "name": "Jaeyeon Jo"
@@ -320,6 +330,30 @@ footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;colo
      }
     }
    ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "\"Are you and Dad Santa?\" Let Santa answer",
+   "description": "A girl asks her mom if her parents are Santa. Santa answers on a Twinkle Call video call. Dramatized ad with AI actors.",
+   "thumbnailUrl": "https://twinklecall.com/assets/videos/are-you-santa.jpg",
+   "contentUrl": "https://twinklecall.com/assets/videos/are-you-santa.mp4",
+   "uploadDate": "2026-12-04",
+   "duration": "PT22S",
+   "publisher": {
+    "@id": "https://twinklecall.com/#org"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Five reminders later, Santa calls",
+   "description": "A boy keeps jumping on the couch, so Mom calls Santa on Twinkle Call. Dramatized ad with AI actors.",
+   "thumbnailUrl": "https://twinklecall.com/assets/videos/wont-listen.jpg",
+   "contentUrl": "https://twinklecall.com/assets/videos/wont-listen.mp4",
+   "uploadDate": "2026-12-04",
+   "duration": "PT22S",
+   "publisher": {
+    "@id": "https://twinklecall.com/#org"
+   }
   }
  ]
 }
@@ -462,6 +496,19 @@ footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;colo
   </div>
 </section>
 
+<section class="light" id="videos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow">Watch</div>
+    <h2 class="display">See what a call feels like.</h2>
+    <p class="sub">Two short videos from our TikTok. The families are actors made with AI; Santa's lines show the kind of things he says on a real call.</p>
+    <div class="vids">
+      <figure class="vid"><video src="/assets/videos/are-you-santa.mp4" poster="/assets/videos/are-you-santa.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="A girl asks if her parents are Santa, and Santa answers on a video call"></video><figcaption><b>"Are you and Dad Santa?"</b> Let Santa answer.</figcaption></figure>
+      <figure class="vid"><video src="/assets/videos/wont-listen.mp4" poster="/assets/videos/wont-listen.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="A boy who won't stop jumping on the couch gets a video call from Santa"></video><figcaption><b>Five reminders later.</b> Santa calls.</figcaption></figure>
+    </div>
+    <p class="vid-note">Dramatized ads · Twinkle Call works in your browser now; the apps are coming soon. <a href="/videos.html">More about these videos</a> · <a href="https://www.tiktok.com/@twinklecall_santa" rel="noopener" target="_blank">Follow on TikTok</a></p>
+  </div>
+</section>
+
 <section class="light" id="pricing" style="padding-top:20px">
   <div class="wrap">
     <div class="eyebrow">Pricing</div>
@@ -525,10 +572,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 110px;font-size:15px;colo
     <nav aria-label="Footer">
       <a href="/about.html">About</a>
       <a href="/christmas-eve-santa-call.html">Christmas Eve guide</a>
+      <a href="/videos.html">Videos</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
       <a href="/delete-account.html">Delete account</a>
       <a href="/support.html">Support</a>
+      <a href="https://www.tiktok.com/@twinklecall_santa" rel="me noopener" target="_blank">TikTok</a>
+      <a href="https://www.instagram.com/twinklecall_santa/" rel="me noopener" target="_blank">Instagram</a>
     </nav>
   </div>
 </footer>
