@@ -16,6 +16,7 @@ Key facts:
 - [Home](https://twinklecall.com/): what the call is like, how it works, safety, pricing and FAQ
 - [About](https://twinklecall.com/about.html): who makes it, how a call works, privacy and safety choices
 - [Christmas Eve guide](https://twinklecall.com/christmas-eve-santa-call.html): tips for planning a Christmas Eve call with Santa
+- [Blog](https://twinklecall.com/blog.html): parent guides — AI Santa safety checklist, explaining AI Santa to kids, pre-recorded video vs live call, what to tell Santa, shy kids
 - [Videos](https://twinklecall.com/videos.html): short dramatized ads (AI actors) with scene descriptions
 - [Start a call](https://twinklecall.com/app/): the web app
 - [Privacy policy](https://twinklecall.com/privacy.html): every service involved and what is kept
